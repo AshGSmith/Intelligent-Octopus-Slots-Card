@@ -457,7 +457,9 @@ export class IntelligentOctopusSlotsCard extends LitElement {
     const rawPlannedDispatches = this._config.test_data
       ? createSamplePlannedDispatches()
       : entity?.attributes.planned_dispatches;
-    const rawCompletedDispatches = entity?.attributes.completed_dispatches;
+    const rawCompletedDispatches = this._config.test_data
+      ? []
+      : entity?.attributes.completed_dispatches;
     const rawDispatches = includeCompletedSlots
       ? [
           ...(Array.isArray(rawCompletedDispatches) ? rawCompletedDispatches : []),

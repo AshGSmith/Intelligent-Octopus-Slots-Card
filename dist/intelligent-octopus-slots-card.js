@@ -811,7 +811,7 @@ let N = class extends x {
   render() {
     if (!this._config)
       return d;
-    const s = this._config.dispatching_entity ? this.hass?.states[this._config.dispatching_entity] : void 0, t = this._config.condensed_view ? !1 : this._config.show_completed_slots !== !1, e = this._config.test_data ? Te() : s?.attributes.planned_dispatches, i = s?.attributes.completed_dispatches, n = t ? [
+    const s = this._config.dispatching_entity ? this.hass?.states[this._config.dispatching_entity] : void 0, t = this._config.condensed_view ? !1 : this._config.show_completed_slots !== !1, e = this._config.test_data ? Te() : s?.attributes.planned_dispatches, i = this._config.test_data ? [] : s?.attributes.completed_dispatches, n = t ? [
       ...Array.isArray(i) ? i : [],
       ...Array.isArray(e) ? e : []
     ] : e, o = ve(n), r = Ae(o), l = Date.now(), a = t ? r : r.filter((g) => g.endDate.getTime() > l), c = wt(r, l), p = Ce(c), h = this._config.used_minutes_entity, m = h ? this.hass?.states[h]?.state : void 0, f = m !== void 0 ? Number(m) : Number.NaN, b = Number.isFinite(f), I = o.length, nt = c.length === 1 && I ? be(c[0].slots[0].startDate) : void 0, G = wt(a, l), Ut = this._config.title || "Intelligent Octopus Slots", Nt = this._config.icon || yt, ot = this._config.time_format ?? "24h", kt = G.length > 1 || a.length === 1, rt = this._config.test_data ? o.some((g) => g.startDate.getTime() <= l && l < g.endDate.getTime()) : !1, Ht = this._config.test_data ? rt ? "on" : "off" : s?.state ?? "unknown", It = this._config.test_data ? rt : s?.state === "on", Lt = p.longestDayMinutes > 360, Rt = c.filter((g) => g.totalMinutes > 360), zt = a.length === 1;
