@@ -453,15 +453,24 @@ export class IntelligentOctopusSlotsCard extends LitElement {
     }
 
     const entity = this._config.dispatching_entity ? this.hass?.states[this._config.dispatching_entity] : undefined;
+    const includeCompletedSlots = this._config.condensed_view ? false : this._config.show_completed_slots !== false;
     const rawPlannedDispatches = this._config.test_data
       ? createSamplePlannedDispatches()
       : entity?.attributes.planned_dispatches;
-    const originalSlots = parsePlannedDispatches(rawPlannedDispatches, {
+    const rawCompletedDispatches = this._config.test_data
+      ? []
+      : entity?.attributes.completed_dispatches;
+    const rawDispatches = includeCompletedSlots
+      ? [
+          ...(Array.isArray(rawCompletedDispatches) ? rawCompletedDispatches : []),
+          ...(Array.isArray(rawPlannedDispatches) ? rawPlannedDispatches : []),
+        ]
+  : rawPlannedDispatches;      
+    const originalSlots = parsePlannedDispatches(rawDispatches, {
       includePast: true,
     });
     const allSlots = splitSlotsByDay(originalSlots);
     const now = Date.now();
-    const includeCompletedSlots = this._config.condensed_view ? false : this._config.show_completed_slots !== false;
     const slots = includeCompletedSlots ? allSlots : allSlots.filter((slot) => slot.endDate.getTime() > now);
     const summarySlotGroups = groupSlotsByDate(allSlots, now);
     const durationSummary = getDurationSummary(summarySlotGroups);
